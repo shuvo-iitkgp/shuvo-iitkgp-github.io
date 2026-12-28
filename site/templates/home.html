@@ -3,10 +3,16 @@
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-copy">
     <h1 id="intro-title">Hi, I’m Subhajit.</h1>
-    <p class="lead">I’m a computer science master’s student at Georgia Tech, working at the intersection of data systems and artificial intelligence.</p>
-    <p>I’m interested in making AI faster, helping it find and remember information, and building intelligent applications that solve real-world problems.</p>
-    <p>Previously, I worked at Zoox and American Express. I studied engineering and mathematics at IIT Kharagpur.</p>
-    <p>I enjoy building systems, conducting research, and teaching what I learn.</p>
+    <p class="intro-positioning">I build AI infrastructure and retrieval systems.</p>
+    <p class="intro-degree">MS in Computer Science at Georgia Tech &middot; Graduating in <time datetime="2027-05">May 2027</time></p>
+    {% set zoox = work_by_id['zoox-agent-evaluation'] %}
+    {% set shapley = work_by_id['data-shapley'] %}
+    {% set waypoint = work_by_id['waypoint'] %}
+    <ul class="intro-highlights">
+      <li><strong>Zoox:</strong> Improved an AI agent&rsquo;s source-grounded accuracy <a href="{{ zoox.path }}#result">from 59.5% to 73.8%</a> on an 84-question benchmark.</li>
+      <li><strong>American Express:</strong> Made a Data Shapley estimator <a href="{{ shapley.path }}#result">{{ shapley.result.value }} faster with CUDA</a> than the CPU version on more than 10 million observations.</li>
+      <li><strong>Georgia Tech:</strong> Building <a href="{{ waypoint.path }}">video search for complex event sequences</a> in the Data to Insights Lab.</li>
+    </ul>
     <ul class="profile-links" aria-label="Profiles and contact">
       <li>
         <a class="profile-link profile-link--cv" href="{{ profile.cv }}" download>

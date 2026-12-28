@@ -76,7 +76,7 @@ redirect_from:
   <div class="education-card">
     <h3>Education</h3>
     <p><strong>Georgia Institute of Technology</strong><br>M.S. in Computer Science · Aug 2025–May 2027<br><span>GPA: 4.0 / 4.0</span></p>
-    <p><strong>Indian Institute of Technology Kharagpur</strong><br>B.Tech. in Chemical Engineering · Jun 2019–May 2023<br><span>Minor: Mathematics and Computing · CGPA: 8.83 / 10</span></p>
+    <p><strong>Indian Institute of Technology Kharagpur</strong><br>Undergraduate studies, 2019-2023<br><span>Research in manifold learning, knowledge graphs, graph databases, and adaptive attention mechanisms.</span></p>
   </div>
 </section>
 

@@ -20,8 +20,7 @@ Applied machine-learning practitioner working on generative AI, retrieval, and e
 
 - **M.S. in Computer Science**, Georgia Institute of Technology, Aug 2025–May 2027<br>
   GPA: 4.0 / 4.0
-- **B.Tech. in Chemical Engineering; Minor in Mathematics and Computing**, Indian Institute of Technology Kharagpur, Jun 2019–May 2023<br>
-  CGPA: 8.83 / 10
+- **Undergraduate studies**, Indian Institute of Technology Kharagpur, 2019-2023. Research in manifold learning, knowledge graphs, graph databases, and adaptive attention mechanisms.
 
 ## Experience
 

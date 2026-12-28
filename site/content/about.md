@@ -1,10 +1,10 @@
 ---
 title: About
-description: How I went from chemical engineering in Kharagpur to building and studying data systems in Atlanta.
+description: My undergraduate years at IIT Kharagpur and my research and engineering work in AI systems.
 ---
 # About me
 
-I grew up in West Bengal and went to IIT Kharagpur to study Chemical Engineering, with a minor in Mathematics and Computing. Studying how physical processes work made me interested in the tools we use to describe, measure, and reason about complex systems.
+I grew up in West Bengal and did my undergraduate studies at IIT Kharagpur. During that time, my research covered manifold learning, knowledge graphs, graph databases, and adaptive attention mechanisms.
 
 Later, at American Express and Zoox, I saw how often an AI project came down to a data question. Which examples can we trust? Can we trace an answer back to its source? Can we make the whole process fast enough for someone to use it?
 

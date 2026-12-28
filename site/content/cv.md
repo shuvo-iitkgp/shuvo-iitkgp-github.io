@@ -6,7 +6,7 @@ description: My academic CV, education, research, and engineering experience.
 ## Education
 
 - **Georgia Institute of Technology** · M.S. in Computer Science, expected May 2027. Graduate GPA 4.0/4.0.
-- **IIT Kharagpur** · B.Tech. in Chemical Engineering with a minor in Mathematics and Computing, 2019-2023.
+- **IIT Kharagpur**, undergraduate studies, 2019-2023. Research in manifold learning, knowledge graphs, graph databases, and adaptive attention mechanisms.
 
 ## Experience
 
