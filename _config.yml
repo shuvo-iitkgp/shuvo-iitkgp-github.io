@@ -23,7 +23,7 @@ repository               : "shuvo-iitkgp/shuvo-iitkgp.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile.webp"
   name             : "Subhajit Bag"
   pronouns         : # example: "she/her"  
   bio              : "Applied ML · Generative AI, retrieval, and evaluation"

@@ -20,7 +20,7 @@ redirect_from:
     </div>
   </div>
   <figure class="portrait-card">
-    <img src="{{ '/images/profile.png' | relative_url }}" alt="Subhajit Bag" width="400" height="440" fetchpriority="high">
+    <img src="{{ '/images/profile.webp' | relative_url }}" alt="Subhajit Bag" width="204" height="192" fetchpriority="high">
     <figcaption><span class="status-dot" aria-hidden="true"></span>M.S. Computer Science · Georgia Tech</figcaption>
   </figure>
 </section>
