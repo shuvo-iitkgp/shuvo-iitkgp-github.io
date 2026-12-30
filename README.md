@@ -40,6 +40,12 @@ AgentSearch optimizes an inner join followed by grouped revenue aggregation. The
 
 Run `node playground/benchmark.mjs --js-only` for local checks without the WebAssembly build. CI also checks the Rust reference against the JavaScript reference, exercises all 24 generated plans and all four search strategies, and verifies scheduling and budgets. The browser records median kernel timings and the first counterexample, if any. Passing the verifier suite is an empirical result.
 
+## GeoFusion data and replay
+
+GeoFusion uses a small OpenStreetMap extract of Midtown Atlanta. Tagged lane counts serve as replay references. Camera frames, GPS samples, and survey lane counts are seeded simulations. The browser extracts lane markings from pixels, performs indexed map matching, and compares camera-only, voting, and confidence-aware strategies. Review annotations stay in the browser. MapLibre and H3 are pinned optional browser dependencies, with a Canvas map and local grid for offline operation.
+
+Run `node playground/geofusion-test.mjs` to check the reference scenarios. To rebuild the ODbL street fixture from a fresh public extract, download the OSM XML using the URL in the fixture's `source` field and run `python scripts/build_geofusion_fixture.py INPUT.osm site/static/assets/site/geofusion/atlanta-roads.geojson`. Keep the public attribution when redistributing derived data.
+
 ## Edit content
 
 | Location | Content |

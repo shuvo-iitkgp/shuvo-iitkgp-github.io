@@ -11,6 +11,7 @@
   description: I build ways to find evidence in videos and documents, and I’m interested in how AI systems can store and retrieve what they need later.
   links:
     - [Find moments in video by describing them, /research/]
+    - [Verify road lane counts with camera and GPS, /playground/geofusion/]
     - [Search and ranking for a marketplace, /engineering/marketplace-search/]
 - id: reliable-ai
   title: Applied & Agentic AI

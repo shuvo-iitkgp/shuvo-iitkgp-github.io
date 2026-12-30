@@ -18,6 +18,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/site/mark.svg">
   <link rel="stylesheet" href="/assets/site/site.css">
   {% if page.path == "/playground/" %}<link rel="stylesheet" href="/assets/site/playground.css">{% endif %}
+  {% if page.path == "/playground/geofusion/" %}<link rel="stylesheet" href="/assets/site/geofusion/geo.css">{% endif %}
   {% if page.section == 'Notebook' %}<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Notebook · {{ profile.name }}">{% endif %}
 </head>
 <body{% if page.path == "/cv/" %} class="cv-page"{% endif %}>
@@ -42,5 +43,6 @@
     <div><span>{{ profile.name }} · Atlanta, GA</span><a href="mailto:{{ profile.email }}">Email</a><a href="/sitemap/">Sitemap</a><a href="https://github.com/shuvo-iitkgp/shuvo-iitkgp.github.io">Site source</a></div>
   </footer>
   {% if page.path == '/playground/' %}<script type="module" src="/assets/site/playground-ui.js"></script>{% endif %}
+  {% if page.path == '/playground/geofusion/' %}<script type="module" src="/assets/site/geofusion/ui.js"></script>{% endif %}
 </body>
 </html>

@@ -92,3 +92,5 @@ const parallel = await runSearch({ ...settings, strategy: "best", nodes: 3, lane
 assert.equal(peak, 3);
 assert.equal(parallel.attempts.length, 3);
 console.log("Verified " + checked + " generated kernels, search strategies, deduplication, budgets, and worker scheduling.");
+
+await import("./geofusion-test.mjs");

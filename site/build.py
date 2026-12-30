@@ -224,6 +224,8 @@ def build():
     render(dict(path="/topics/", title="Explore by topic"), "topics.html")
     render(dict(path="/playground/", title="AgentSearch", section="Playground",
                 description="Explore, verify, and benchmark executable SQL query rewrites with four search strategies."), "playground.html")
+    render(dict(path="/playground/geofusion/", title="GeoFusion", section="Playground",
+                description="Test whether camera, GPS, and survey evidence can justify a road map update."), "geofusion.html")
     project_paths = {project["path"] for project in projects}
     work_paths = {project["path"] for project in work}
     other_projects = [project for project in projects if project["path"] not in work_paths]

@@ -192,6 +192,14 @@ details p { margin: .65rem 0 .45rem; }
 .site-footer { border-top: 1px solid var(--rule); background: var(--mint); }
 .site-footer > div { display: flex; flex-wrap: wrap; gap: .6rem 1rem; padding-block: 1.25rem; font: 600 .76rem/1.55 var(--mono); }
 .site-footer span { margin-right: auto; }
+.demo-switch { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.35rem; }
+.demo-switch a { padding: .37rem .62rem; border: 1px solid var(--rule); border-radius: 5px; text-decoration: none; color: var(--ink); font-weight: 750; }
+.demo-switch a[aria-current], .demo-switch a:hover { background: var(--mint); border-color: var(--link); }
+.demo-switch small { margin-left: .32rem; color: var(--muted); font-weight: 500; }
+.demo-start { display: inline-block; font-weight: 750; }
+.home-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .8rem; }
+.home-demos article { padding: .8rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; }
+.home-demos p { margin-bottom: .65rem; }
 @media (max-width: 900px) {
   .accomplishments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workspace { grid-template-columns: 128px minmax(0, 1fr); gap: 1.35rem; }

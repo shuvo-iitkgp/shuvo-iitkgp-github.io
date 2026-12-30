@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block main %}
+{% include 'playground-switch.html' %}
+<header class="geo-hero" aria-labelledby="geo-title">
+  <div>
+    <h1 id="geo-title">GeoFusion<span>.</span></h1>
+    <p class="geo-tagline">Should this street gain a lane on the map?</p>
+    <p>A camera sees three lanes. The map says two. Decide whether to update the map, keep it, or flag the road for a person to review.</p>
+    <a class="geo-start" href="#geo-experiment">Try a sensor failure <span aria-hidden="true">↓</span></a>
+  </div>
+  <aside class="geo-example" aria-label="Lane count example">
+    <p><span>Existing map</span><strong>2 lanes</strong></p>
+    <p><span>Camera + independent survey</span><strong>3 lanes</strong></p>
+    <p><span>Remove the camera</span><strong>Send to review</strong></p>
+  </aside>
+</header>
+<section id="geo-experiment" class="geo-lab" aria-labelledby="geo-lab-title">
+  <div class="geo-lab-head"><h2 id="geo-lab-title">Midtown Atlanta</h2><span>Public streets · Simulated observations</span></div>
+  <form id="geo-controls">
+    <fieldset id="geo-settings" disabled>
+      <legend class="geo-sr">Verification settings</legend>
+      <div class="geo-presets" aria-label="Experiment presets">
+        <span>Try a scenario</span>
+        <button type="button" data-preset="stale" aria-pressed="true">Stale map</button>
+        <button type="button" data-preset="drift" aria-pressed="false">Noisy GPS</button>
+        <button type="button" data-preset="blackout" aria-pressed="false">Camera blackout</button>
+      </div>
+      <div class="geo-inputs">
+        <label>GPS noise <output id="geo-noise-value" for="geo-noise">3 m</output><input id="geo-noise" name="noise" type="range" min="0" max="65" value="3"></label>
+        <label>Missing camera frames <output id="geo-missing-value" for="geo-missing">0%</output><input id="geo-missing" name="missing" type="range" min="0" max="100" step="5" value="0"></label>
+        <label>Fusion strategy<select name="strategy" id="geo-strategy">
+          <option value="guarded">Confidence + time</option><option value="vote">Majority vote</option><option value="camera">Camera only</option>
+        </select></label>
+      </div>
+      <div class="geo-tools">
+        <label><input type="checkbox" name="stale" checked> Inject stale lane counts</label>
+        <label><input type="checkbox" id="geo-show-gps" checked> Show GPS drift on selected road</label>
+        <details>
+          <summary>Advanced</summary>
+          <div class="geo-advanced">
+            <label>Update threshold <output id="geo-threshold-value" for="geo-threshold">72%</output><input id="geo-threshold" name="threshold" type="range" min="50" max="95" value="72"></label>
+            <label>Replay seed<input name="seed" type="number" min="0" max="4294967295" value="7" required></label>
+          </div>
+        </details>
+      </div>
+      <button class="geo-run" type="submit">Run verification <span aria-hidden="true">↻</span></button>
+    </fieldset>
+  </form>
+  <p id="geo-status" role="status">Loading the Midtown street network…</p>
+  <noscript><p>Enable JavaScript to run the simulator and inspect roads.</p></noscript>
+
+  <div class="geo-workspace" aria-label="Map and selected road">
+    <section class="geo-map-panel" aria-labelledby="geo-map-heading">
+      <div class="geo-map-bar"><h3 id="geo-map-heading">Road decisions</h3><span id="geo-renderer">Street geometry</span></div>
+      <div class="geo-map-viewport">
+        <canvas id="geo-canvas" aria-label="Street map of Midtown Atlanta. Use the road selector for keyboard access."></canvas>
+        <div id="geo-maplibre" hidden aria-label="Interactive street map of Midtown Atlanta"></div>
+      </div>
+      <ul class="geo-legend" aria-label="Map legend">
+        <li data-key="update">Update</li><li data-key="keep">Keep</li><li data-key="review">Review</li><li data-key="gps">Raw GPS</li>
+      </ul>
+      <p class="geo-attribution">Street geometry and reference tags © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</p>
+    </section>
+    <section class="geo-inspector" aria-labelledby="geo-road-title">
+      <label for="geo-road-picker">Inspect a road</label>
+      <select id="geo-road-picker" disabled><option>Loading roads…</option></select>
+      <div class="geo-review-actions">
+        <button type="button" id="geo-next-review" hidden>Next review</button>
+        <button type="button" id="geo-next-error" hidden>Next wrong update</button>
+      </div>
+      <div id="geo-road-detail">
+        <h3 id="geo-road-title">Select a street</h3>
+        <p>See why the engine changed its lane count, kept it, or sent it to review.</p>
+      </div>
+    </section>
+  </div>
+  <div id="geo-results" hidden>
+    <section class="geo-readout" aria-label="Evaluation metrics">
+      <div><span>Map accuracy</span><strong id="geo-m-accuracy">–</strong><small id="geo-m-count"></small></div>
+      <div><span>Mean snap error</span><strong id="geo-m-error">–</strong><small id="geo-m-matches"></small></div>
+      <div><span>Calibration error</span><strong id="geo-m-ece">–</strong><small id="geo-m-predictions"></small></div>
+      <div><span>Processing latency</span><strong id="geo-m-latency">–</strong><small id="geo-m-index"></small></div>
+    </section>
+    <section class="geo-compare" aria-labelledby="geo-compare-title">
+      <h2 id="geo-compare-title">Did the map get better?</h2>
+      <p>All three strategies use the same replay. Compare wrong updates with how often each strategy asks for review.</p>
+      <div class="geo-scroll" role="region" aria-label="Strategy comparison" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Strategy</th><th scope="col">Map accuracy</th><th scope="col">Updates</th><th scope="col">Wrong updates</th><th scope="col">Review</th><th scope="col">Fusion time</th></tr></thead>
+          <tbody id="geo-compare-rows"></tbody>
+        </table>
+      </div>
+      <details class="geo-calibration">
+        <summary>See how well confidence matches accuracy</summary>
+        <p>Each row groups lane estimates by confidence. Bars show average confidence and how often those estimates were right. The calibration error weights the gaps by the number of estimates in each row.</p>
+        <div id="geo-calibration-chart"></div>
+      </details>
+    </section>
+  </div>
+</section>
+<section class="geo-method prose" aria-labelledby="geo-method-title">
+  <h2 id="geo-method-title">What this demo measures</h2>
+  <details>
+    <summary>From camera pixels to a lane count</summary>
+    <p>The replay renders grayscale lane-marking frames from the reference counts, then estimates lanes from pixel brightness after a perspective correction. It attaches camera estimates and independent simulated surveys to roads using GPS position and heading. An H3 spatial index narrows the candidate roads before point-to-line matching. A local grid takes over when H3 is unavailable.</p>
+  </details>
+  <details>
+    <summary>When the engine holds an update</summary>
+    <p>The confidence strategy gives less weight to weak GPS matches and uncertain lane detections. A change needs evidence from both camera and survey, repeated across dates, and must clear the confidence threshold. A review leaves the old lane count in place.</p>
+  </details>
+  <details>
+    <summary>Data, simulation truth, and implementation</summary>
+    <p>The <a href="/assets/site/geofusion/atlanta-roads.geojson">downloadable street fixture</a> uses OpenStreetMap geometry and tagged lane counts under the <a href="https://www.openstreetmap.org/copyright">ODbL</a>. The tags serve as reference labels for the replay. Camera images, GPS tracks, and survey measurements are simulated. These metrics describe the replay and do not validate the lane counts on the ground.</p>
+    <p>Geometry error measures the distance from a simulated true position to its snapped position, for matched samples. Processing latency includes indexing, image extraction, matching, fusion, and metrics on this device. The map uses MapLibre when WebGL is available, with a canvas view as a fallback. The data, pixel extractor, fusion engine, and annotation tools run in the browser.</p>
+  </details>
+</section>
+{% endblock %}
