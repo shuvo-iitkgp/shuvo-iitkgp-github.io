@@ -1,58 +1,102 @@
 {% extends 'base.html' %}
 {% block main %}
-<header class="page-heading">
-  <p class="metadata"><a href="/topics/#data-systems">{{ (topics | selectattr('id', 'equalto', 'data-systems') | first).title }}</a> / Rust + WebAssembly</p>
-  <h1>Top-K Search Playground</h1>
-  <p class="lead">Suppose you have a million videos and want the five that best match your search. Do you really need to score them all?</p>
-  <p>Choose how the synthetic scores are distributed and how much the search engine knows up front. Compare three ways to find the same set of results.</p>
-</header>
-<section class="panel experiment" aria-labelledby="experiment-title">
-  <div class="panel-bar"><span class="square" aria-hidden="true"></span><h2 id="experiment-title">Search experiment</h2></div>
-  <div class="experiment-body">
-    <form id="search-form" data-wasm="{{ 'true' if page.wasm_available else 'false' }}">
-      <fieldset id="controls" disabled>
-        <legend class="visually-hidden">Search settings</legend>
-        <div class="control-grid">
-          <label>Dataset size <input name="size" type="number" value="100000" min="1" max="1000000" required></label>
-          <label>Results to return (K) <input name="k" type="number" value="5" min="1" max="100" required></label>
-          <label>Random seed <input name="seed" type="number" value="42" min="0" max="4294967295" required></label>
-          <label>Score distribution <select name="distribution"><option value="0">Spread out</option><option value="1">Mostly low</option><option value="2">Many similar scores</option></select></label>
-          <label>Upper-bound tightness <select name="tightness"><option value="100">Tight</option><option value="65">Moderate</option><option value="0">Loose</option></select></label>
-          <label>Algorithm <select name="algorithm"><option value="all">Compare all three</option><option value="0">Exhaustive sort</option><option value="1">Fixed-size heap</option><option value="2">Exact pruning</option></select></label>
-        </div>
-        <button class="button" type="submit">Run experiment</button>
-      </fieldset>
-    </form>
-    <p id="run-status" class="metadata" role="status">Run the experiment to load the Rust search engine.</p>
-    <p id="fallback" hidden>WebAssembly could not load. The interactive experiment needs the Rust module and a browser that supports WebAssembly and workers. You can still step through the example below.</p>
-    <noscript><p>Enable JavaScript to run the experiment. The worked example below is available without it.</p></noscript>
-    <div id="run-results" hidden>
-      <h3>Measured work</h3>
-      <div class="results-scroll" tabindex="0" role="region" aria-label="Measured work table">
-        <table>
-          <thead><tr><th scope="col">Algorithm</th><th scope="col">Time (ms)</th><th scope="col">Candidates checked</th><th scope="col">Full scores</th><th scope="col">Safely pruned</th><th scope="col">Peak heap</th><th scope="col">Exact match</th></tr></thead>
-          <tbody id="metrics"></tbody>
-        </table>
-      </div>
-      <div id="score-bars" aria-hidden="true"></div>
-      <h3 id="rank-title">Returned results</h3>
-      <ol id="top-results" class="rankings" aria-labelledby="rank-title"></ol>
-      <p id="timing-note" class="metadata"></p>
-    </div>
+<header class="agent-hero" aria-labelledby="agent-title">
+  <div>
+    <p class="metadata"><a href="/topics/#reliable-ai">Applied &amp; Agentic AI</a> / Interactive systems lab</p>
+    <h1 id="agent-title">AgentSearch<span>.</span></h1>
+    <p class="agent-tagline">Find a faster query plan. Make it earn the speedup.</p>
+    <p>Search over executable rewrites of a SQL-style join and aggregation. The verifier checks every candidate, and only passing candidates can win.</p>
   </div>
+  <div class="query-card">
+    <div><span>INPUT <strong>orders × catalog</strong></span><span>OUTPUT <strong>revenue by region</strong></span></div>
+    <pre aria-label="Query to optimize"><code><b>SELECT</b> p.region, <b>SUM</b>(o.qty * p.price)
+<b>FROM</b> orders o
+<b>JOIN</b> catalog p <b>ON</b> o.sku = p.sku
+<b>GROUP BY</b> p.region;</code></pre>
+    <p>Start with a nested-loop join. Preserve duplicate matches, returns, and groups that sum to zero.</p>
+  </div>
+</header>
+<section class="agent-console" aria-labelledby="experiment-title">
+  <div class="agent-console-head">
+    <h2 id="experiment-title">Optimization run</h2>
+    <span id="run-state" data-state="ready">Ready</span>
+  </div>
+  <form id="agent-form">
+    <fieldset id="run-controls" disabled>
+      <legend class="visually-hidden">Search settings</legend>
+      <fieldset class="strategy-controls">
+        <legend>Search strategy</legend>
+        <div class="strategy-grid">
+          <label><input type="radio" name="strategy" value="greedy" checked><span>Greedy<small>Follow a branch, then backtrack</small></span></label>
+          <label><input type="radio" name="strategy" value="beam"><span>Beam<small>Keep several plans at each step</small></span></label>
+          <label><input type="radio" name="strategy" value="best"><span>Best-first<small>Pick from the whole frontier</small></span></label>
+          <label><input type="radio" name="strategy" value="mcts"><span>Monte Carlo<small>Explore and learn from rewards</small></span></label>
+        </div>
+      </fieldset>
+      <div class="agent-inputs">
+        <label>Candidate budget<select name="nodes"><option>3</option><option selected>8</option><option>16</option><option>24</option></select></label>
+        <label>Workload<select name="shape"><option value="mixed">Mixed keys</option><option value="hot">Hot keys</option><option value="sparse">Mostly unmatched</option></select></label>
+        <label>Order rows<select name="rows"><option>2000</option><option selected>8000</option><option>20000</option></select></label>
+      </div>
+      <details class="advanced">
+        <summary>Advanced budget and scheduling settings</summary>
+        <div class="agent-inputs">
+          <label>Code token budget<input name="tokens" type="number" value="3200" min="100" max="20000" step="100" required></label>
+          <label>Search time limit (ms)<input name="latency" type="number" value="6500" min="200" max="15000" step="50" required></label>
+          <label>Parallel verification lanes<select name="lanes"><option selected>1</option><option>2</option><option>3</option></select></label>
+          <label id="beam-field" hidden>Beam width<select name="beamWidth"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label>
+          <label>Seed<input name="seed" type="number" value="42" min="0" max="4294967295" required></label>
+          <label class="cache-setting"><input name="cache" type="checkbox" checked> Reuse tool results</label>
+        </div>
+      </details>
+      <div class="agent-actions"><button class="agent-run" type="submit">Run optimizer <span aria-hidden="true">↗</span></button></div>
+    </fieldset>
+    <button class="agent-stop" id="stop-run" type="button" hidden>Stop run</button>
+  </form>
+  <p id="agent-status" role="status" aria-live="polite">Run Greedy to see an invalid plan rejected and the search recover.</p>
+  <noscript><p>Enable JavaScript to execute the optimizer. The query and method notes are available below.</p></noscript>
+  <div class="agent-readout" aria-label="Run metrics">
+    <div><span>Baseline median</span><strong id="stats-base">–</strong><small>Nested-loop kernel</small></div>
+    <div><span>Verified winner</span><strong id="stats-speed">–</strong><small id="stats-win-note">Waiting for a run</small></div>
+    <div><span>Candidates</span><strong id="stats-candidates">0</strong><small id="stats-budget">Execution budget</small></div>
+    <div><span>Checkpoints</span><strong id="stats-states">0</strong><small id="stats-dedup">Duplicate paths merged</small></div>
+  </div>
+  <section id="agent-trace" class="agent-trace" aria-labelledby="trace-title" hidden>
+    <div class="trace-heading"><div><h2 id="trace-title">Execution trace</h2><p id="trace-note">Select a candidate to inspect the plan and its evidence.</p></div><button id="view-winner" class="agent-secondary" type="button" hidden>Inspect winner</button></div>
+    <div class="trace-layout">
+      <ul id="trial-list" class="trial-list" aria-label="Attempted plans"></ul>
+      <div class="trial-inspector" id="trial-inspector" aria-labelledby="inspect-title"></div>
+    </div>
+  </section>
+  <section id="agent-history" class="agent-history" aria-labelledby="history-title" hidden>
+    <h2 id="history-title">Compare runs</h2>
+    <p>Rows record the results from this tab. Use the same workload and budget to compare strategies.</p>
+    <div class="table-scroll" role="region" aria-label="Run comparison" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Strategy</th><th scope="col">Workload</th><th scope="col">Candidates</th><th scope="col">Time spent</th><th scope="col">Best verified</th></tr></thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+    </div>
+  </section>
 </section>
-<section class="prose worked-example" aria-labelledby="example-title">
-  <h2 id="example-title">When can the engine skip a score?</h2>
-  <p>You want two results. The two best scores found so far are 92 and 81. Open each candidate to see whether it needs a full score.</p>
-  <details><summary>Candidate C could score at most 74</summary><p>Skip it. Even its best possible score cannot reach 81.</p></details>
-  <details><summary>Candidate D could score at most 88</summary><p>Score it. It could take second place. If its actual score is 85, the cutoff rises to 85.</p></details>
-  <details><summary>Candidate E could score at most 85</summary><p>Score it if it could win a tie. The demo ranks tied candidates by the smaller candidate ID.</p></details>
-  <h2>What each algorithm spends time on</h2>
-  <ul>
-    <li><strong>Exhaustive sort.</strong> Compute every score and sort every candidate.</li>
-    <li><strong>Fixed-size heap.</strong> Compute every score, while keeping only the best K candidates seen so far in a priority queue. This reduces sorting work.</li>
-    <li><strong>Exact pruning.</strong> Compute a cheap, safe upper bound for each candidate once the heap is full. Skip full scoring if the candidate cannot enter the top K. Loose bounds can add work while pruning few candidates.</li>
-  </ul>
-  <details><summary>Scoring model and timing</summary><p>Each candidate has 32 nonnegative score contributions. Its dataset record stores a known per-contribution ceiling. Full scoring generates and sums all 32 contributions. A tight bound multiplies the candidate’s ceiling by 32. A loose bound moves that ceiling toward the global maximum of 255 before multiplying. The final score can never exceed either bound. All three algorithms rank by total score, then candidate ID.</p><p>Each row times one search inside a worker. The timing includes bounds, scoring, and result ordering. It excludes dataset generation, module loading, comparison with the reference answers, and page updates. Compare the operation counts first. Single-run times can change with warm-up, device load, and timer resolution.</p></details>
+<section class="agent-method prose" aria-labelledby="method-title">
+  <h2 id="method-title">How the optimizer works</h2>
+  <details>
+    <summary>Workflow, branches, and checkpointing</summary>
+    <p>Choose a join operator, whether to combine orders by SKU, and how to accumulate group totals. Join and order preprocessing can be selected in either order. The engine saves each partial plan as an immutable checkpoint and merges equivalent states by their three choices. Greedy can restore a checkpoint and try its next alternative. A duplicate-key counterexample defers the single-row join family so the next attempt can test a different operator.</p>
+  </details>
+  <details>
+    <summary>Verification and rejected plans</summary>
+    <p>The optimizer assembles JavaScript from a fixed set of operator templates. The verifier uses a separate nested-loop oracle and 32 cases, including duplicate keys, signed quantities, integer overflow, seeded fixtures, and the benchmark input. A failed plan can still be timed to show why speed alone is misleading. Passing these tests is empirical verification, not a formal proof of correctness.</p>
+  </details>
+  <details>
+    <summary>Measurements, budgets, and caching</summary>
+    <p>Kernel time is the median of five samples after two warm-up calls. It includes work such as building hash tables, joins, and grouping. It excludes verification and data generation. The search time limit starts after the baseline and covers worker setup, verification, and benchmarks. Code tokens are lexical tokens counted from generated JavaScript.</p>
+    <p>Separate workers can verify branches in parallel. Candidate timing is serialized after the checks to avoid benchmarking against competing branches. Result caching keys on the complete plan and workload. Turn off reuse for fresh candidate timings. Compare repeated runs on the same device.</p>
+  </details>
+  <details>
+    <summary>Research inspiration</summary>
+    <p><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/983591c3e9a0dc94a99134b3238bbe52-Abstract-Conference.html">EnCompass (NeurIPS 2025)</a> separates agent workflows from inference-time search. AgentSearch explores the same separation with template-generated query programs and a deterministic verifier.</p>
+  </details>
 </section>
 {% endblock %}

@@ -1,64 +1,44 @@
-
-mod dataset;
-mod search;
-
-pub use dataset::Distribution;
-pub use search::{Algorithm, Hit, SearchResult, Stats};
-
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen::prelude::*;
 
-/// A reproducible synthetic dataset shared by all algorithms in a comparison.
+/// Independent SQL reference over flattened integer rows.
+/// Orders hold [sku, quantity]; products hold [sku, region, price in cents].
+/// Return sorted [region, sum] pairs, preserving zero-valued groups.
 #[cfg_attr(target_arch = "wasm32", wasm_bindgen)]
-pub struct Dataset {
-    candidates: Vec<dataset::Candidate>,
+pub fn reference_query(orders: &[i32], products: &[i32], regions: u32) -> Vec<f64> {
+    let mut totals = vec![None::<i64>; regions as usize];
+    for order in orders.chunks_exact(2) {
+        for product in products.chunks_exact(3) {
+            if order[0] == product[0] {
+                let value = i64::from(order[1]) * i64::from(product[2]);
+                let entry = &mut totals[product[1] as usize];
+                *entry = Some(entry.unwrap_or(0) + value);
+            }
+        }
+    }
+    totals
+        .into_iter()
+        .enumerate()
+        .flat_map(|(region, total)| total.map(|value| [region as f64, value as f64]))
+        .flatten()
+        .collect()
 }
 
-impl Dataset {
-    pub fn generate(size: u32, seed: u32, distribution: Distribution) -> Self {
-        Self { candidates: dataset::generate(size, seed, distribution) }
+#[cfg(test)]
+mod tests {
+    use super::reference_query;
+
+    #[test]
+    fn duplicate_matches_and_zero_groups_are_retained() {
+        assert_eq!(
+            reference_query(&[7, 3, 8, 0], &[7, 1, 250, 7, 1, 400, 7, 2, 100, 8, 0, 2], 4),
+            vec![0.0, 0.0, 1.0, 1950.0, 2.0, 300.0],
+        );
     }
 
-    pub fn run(&self, k: usize, algorithm: Algorithm, tightness: u32) -> SearchResult {
-        search::run(&self.candidates, k.min(self.candidates.len()), algorithm, tightness.min(100))
-    }
-}
-
-#[cfg(target_arch = "wasm32")]
-#[wasm_bindgen]
-impl Dataset {
-    #[wasm_bindgen(constructor)]
-    pub fn new(size: u32, seed: u32, distribution: u32) -> Result<Dataset, JsValue> {
-        if !(1..=1_000_000).contains(&size) {
-            return Err(JsValue::from_str("Dataset size must be between 1 and 1,000,000."));
-        }
-        let distribution = match distribution {
-            0 => Distribution::Spread,
-            1 => Distribution::MostlyLow,
-            2 => Distribution::Clustered,
-            _ => return Err(JsValue::from_str("Unknown score distribution.")),
-        };
-        Ok(Self::generate(size, seed, distribution))
-    }
-
-    /// Encode four counters followed by candidate-ID / score pairs.
-    pub fn search(&self, k: u32, algorithm: u32, tightness: u32) -> Result<Vec<u32>, JsValue> {
-        if !(1..=100).contains(&k) || tightness > 100 {
-            return Err(JsValue::from_str("K or bound tightness is outside the supported range."));
-        }
-        let algorithm = match algorithm {
-            0 => Algorithm::Exhaustive,
-            1 => Algorithm::Heap,
-            2 => Algorithm::Prune,
-            _ => return Err(JsValue::from_str("Unknown search algorithm.")),
-        };
-        let result = self.run(k as usize, algorithm, tightness);
-        let stats = result.stats;
-        let mut words = Vec::with_capacity(4 + result.hits.len() * 2);
-        words.extend([stats.examined, stats.scored, stats.pruned, stats.peak_heap]);
-        for hit in result.hits {
-            words.extend([hit.id, hit.score]);
-        }
-        Ok(words)
+    #[test]
+    fn accumulation_does_not_wrap_to_32_bits() {
+        assert_eq!(reference_query(&[1, 60000], &[1, 2, 60000], 4), vec![2.0, 3600000000.0]);
+        assert!(reference_query(&[2, 3], &[], 4).is_empty());
     }
 }

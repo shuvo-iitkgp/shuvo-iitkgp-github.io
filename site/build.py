@@ -222,8 +222,8 @@ def build():
         render(page, "article.html")
 
     render(dict(path="/topics/", title="Explore by topic"), "topics.html")
-    render(dict(path="/playground/", title="Top-K Search Playground", section="Playground", wasm_available=wasm_available,
-                description="Compare three exact search algorithms using real measurements from a Rust and WebAssembly demo."), "playground.html")
+    render(dict(path="/playground/", title="AgentSearch", section="Playground",
+                description="Explore, verify, and benchmark executable SQL query rewrites with four search strategies."), "playground.html")
     project_paths = {project["path"] for project in projects}
     work_paths = {project["path"] for project in work}
     other_projects = [project for project in projects if project["path"] not in work_paths]

@@ -3,7 +3,7 @@
   description: I work on GPU acceleration and query optimization to reduce the cost of data and AI workloads.
   links:
     - [WayPoint query processing and optimization, /research/]
-    - [Compare three exact top-K algorithms, /playground/]
+    - [Compare executable SQL query rewrites, /playground/]
     - [CUDA-accelerated data valuation, /engineering/data-shapley/]
     - [Estimating the value of training examples, /posts/2025/10/data-shapley/]
 - id: retrieval
@@ -11,12 +11,12 @@
   description: I build ways to find evidence in videos and documents, and I’m interested in how AI systems can store and retrieve what they need later.
   links:
     - [Find moments in video by describing them, /research/]
-    - [See how ranking work changes with different data, /playground/]
     - [Search and ranking for a marketplace, /engineering/marketplace-search/]
 - id: reliable-ai
   title: Applied & Agentic AI
   description: I build and evaluate AI applications that retrieve evidence, call tools, and answer questions people can verify.
   links:
+    - [Optimize a database kernel with AgentSearch, /playground/]
     - [Evaluating an enterprise knowledge agent, /engineering/zoox-agent-evaluation/]
     - [Automating case-study reporting, /engineering/business-analyst-agent/]
     - [Factuality verification for educational AI, /hackathons/data4good_2025/]
