@@ -1,7 +1,7 @@
 
 # Subhajit Bag’s Portfolio
 
-My personal site for high-performance AI infrastructure, search, retrieval and memory, and applied and agentic AI. The site is built as static HTML for GitHub Pages. Page content, navigation, and CV links work without JavaScript. AgentSearch generates executable query kernels and uses Web Workers for verification and benchmarking.
+My personal site for high-performance AI infrastructure, search and retrieval, AI evaluation and reliability, and applied and agentic AI. The site is built as static HTML for GitHub Pages. Page content, navigation, and CV links work without JavaScript. AgentSearch generates executable query kernels and uses Web Workers for verification and benchmarking.
 
 ## Run locally
 
@@ -51,7 +51,7 @@ Run `node playground/geofusion-test.mjs` to check the reference scenarios. To re
 | Location | Content |
 | --- | --- |
 | `site/content/profile.yml` | Profiles, CV link, education and experience timeline, publication details |
-| `site/content/topics.yml` | Three areas of work and their landing links |
+| `site/content/topics.yml` | Four areas of work and their project links |
 | `site/content/work.yml` | Engineering case studies |
 | `site/content/*.md` | Research, teaching, about, and web CV |
 | `_posts/`, `_publications/`, `_portfolio/`, `_hackathons/` | Markdown articles and case studies with existing permalinks |

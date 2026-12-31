@@ -1,11 +1,24 @@
 {% extends 'base.html' %}
 {% block main %}
 <header class="page-heading"><h1>Explore by topic</h1></header>
-<div class="case-list">
+<div class="topic-grid">
   {% for topic in topics %}
-  <section class="case prose" id="{{ topic.id }}">
-    <h2>{{ topic.title }}</h2><p>{{ topic.description }}</p>
-    <ul>{% for label, url in topic.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}</ul>
+  <section class="topic-card" id="{{ topic.id }}" aria-labelledby="{{ topic.id }}-title">
+    <h2 id="{{ topic.id }}-title">{{ topic.title }}</h2>
+    <p>{{ topic.description }}</p>
+    <ul class="topic-evidence" aria-label="Project evidence">
+      {% for evidence in topic.evidence %}
+      {% set project = projects_by_id[evidence.project] %}
+      <li>
+        <span class="metadata">{{ project.organization }}</span>
+        <a href="{{ project.path }}">{{ project.title }}</a>
+        {% if evidence.highlight_result %}<a class="topic-result" href="{{ project.path }}#result">{{ project.result.value }} {{ project.result.label }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <ul class="topic-resources">
+      {% for label, url in topic.links %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
+    </ul>
   </section>
   {% endfor %}
 </div>

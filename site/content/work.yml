@@ -72,6 +72,17 @@
   detail: My work covered processing network logs and serving low-latency inference for diagnosis. The daily volume describes the telemetry pipeline's workload.
   measurement: The available project records describe a diagnosis time. They do not specify the timing boundaries needed to classify it as end-to-end latency or inference-stage latency.
 
+- id: amex-model-excellence
+  title: AI Model Excellence
+  organization: American Express
+  role: Analyst, Global Decision Science
+  dates: June 2023 to July 2025
+  tags: [Model evaluation, Model validation, Model governance]
+  contribution: I contributed to model evaluation and governance workflows for American Express modeling teams.
+  detail: My work supported model validation and helped streamline the review process for modeling teams.
+  links:
+    - [Related work on model governance, /engineering/govllm/]
+
 - id: govllm
   title: "GovLLM: Model Governance Assistant"
   organization: American Express

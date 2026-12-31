@@ -2,7 +2,7 @@
 layout: portfolio-home
 permalink: /
 title: "Subhajit Bag | Georgia Tech | AI Infrastructure"
-description: "Georgia Tech CS master’s student building AI infrastructure and retrieval systems. Previously at Zoox and American Express. Available summer 2027."
+description: "Georgia Tech CS master's student building AI infrastructure, retrieval systems, and reliable AI applications. Available full-time starting Summer 2027."
 author_profile: false
 redirect_from:
   - /about/
@@ -10,9 +10,9 @@ redirect_from:
 ---
 <section class="home-hero" aria-labelledby="intro-title">
   <div>
-    <h1 id="intro-title">I build <span>AI infrastructure and retrieval systems.</span></h1>
+    <h1 id="intro-title">I build <span>AI infrastructure, retrieval systems, and reliable AI applications.</span></h1>
     <p class="hero-statement">I work on video query systems in Georgia Tech's Data to Insights Lab. I previously worked at Zoox and American Express.</p>
-    <p class="hero-description">Seeking full-time new-grad roles in software engineering, ML systems, and data infrastructure starting summer 2027.</p>
+    <p class="hero-description">Seeking full-time opportunities in Applied AI, ML Engineering, AI Evaluation, and AI Infrastructure starting Summer 2027.</p>
     <div class="home-actions">
       <a class="home-button" href="{{ '/files/Subhajit_Bag_CV.pdf' | relative_url }}" download>Download CV (PDF, Dec 2026)</a>
       <a class="home-button" href="mailto:{{ site.author.email }}">Email me</a>

@@ -3,10 +3,10 @@
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-copy">
     <h1 id="intro-title">Hi, I'm Subhajit.</h1>
-    <p class="intro-positioning">I build AI infrastructure and retrieval systems.</p>
+    <p class="intro-positioning">I build AI infrastructure, retrieval systems, and reliable AI applications.</p>
     <p class="intro-degree">M.S. in Computer Science at Georgia Tech &middot; Expected <time datetime="2027-05">May 2027</time></p>
     <p class="intro-summary">I work on video query systems as a graduate researcher in Georgia Tech's <a href="/research/">Data to Insights Lab</a>. I previously worked at Zoox and American Express.</p>
-    <p class="intro-availability">Seeking full-time new-grad roles in software engineering, ML systems, and data infrastructure starting <strong>summer 2027</strong>.</p>
+    <p class="intro-availability">Seeking full-time opportunities in Applied AI, ML Engineering, AI Evaluation, and AI Infrastructure starting <strong>Summer 2027</strong>.</p>
     <div class="intro-actions">
       <a class="profile-action profile-action--cv" href="{{ profile.cv }}" download>
         <img src="/assets/site/profile-icons/cv.svg" alt="" width="18" height="18">
@@ -42,6 +42,10 @@
     {% for project in featured_work %}{% include 'project-card.html' %}{% endfor %}
   </div>
 </section>
+<nav class="home-section focus-nav" aria-labelledby="focus-title">
+  <h2 id="focus-title">Technical focus</h2>
+  <ul>{% for topic in topics %}<li><a href="/topics/#{{ topic.id }}">{{ topic.title }}</a></li>{% endfor %}</ul>
+</nav>
 <section class="home-section" aria-labelledby="education-title">
   <div class="section-head"><h2 id="education-title">Academic background</h2></div>
   <ul class="entries education-list">

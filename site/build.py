@@ -220,7 +220,9 @@ def build():
         page.update(path=f"/{name}/", section=page["title"], embedded_title=True)
         render(page, "article.html")
 
-    render(dict(path="/topics/", title="Explore by topic"), "topics.html")
+    render(dict(path="/topics/", title="Explore by topic", section="Topics",
+                description="Projects in AI infrastructure, retrieval, AI evaluation, and agentic AI."),
+           "topics.html", projects_by_id={project["id"]: project for project in work})
     render(dict(path="/playground/", title="AgentSearch", section="Playground",
                 description="Explore, verify, and benchmark executable SQL query rewrites with four search strategies."), "playground.html")
     render(dict(path="/playground/geofusion/", title="GeoFusion", section="Playground",
