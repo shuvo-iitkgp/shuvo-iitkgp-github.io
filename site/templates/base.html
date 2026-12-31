@@ -14,6 +14,7 @@
   <meta property="og:url" content="{{ profile.url }}{{ page.path }}">
   <meta property="og:image" content="{{ profile.url }}{{ profile.portrait }}">
   <meta property="og:image:alt" content="Portrait of {{ profile.name }}">
+  {% if page.path == "/" %}<meta name="twitter:card" content="summary">{% endif %}
   <meta name="theme-color" content="#14352e">
   <link rel="icon" type="image/svg+xml" href="/assets/site/mark.svg">
   <link rel="stylesheet" href="/assets/site/site.css">
@@ -26,7 +27,7 @@
   <header class="masthead">
     <div class="masthead-inner">
       <a class="brand" href="/"><img src="/assets/site/mark.svg" width="34" height="34" alt=""> <span>{{ profile.name }}</span></a>
-      <a class="utility" href="{{ profile.cv }}" download>CV <span aria-hidden="true">↓</span></a>
+      {% if page.path not in ('/', '/cv/') %}<a class="utility" href="/cv/">CV</a>{% endif %}
     </div>
   </header>
   <div class="workspace">

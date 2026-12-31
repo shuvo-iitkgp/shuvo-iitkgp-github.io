@@ -1,3 +1,18 @@
+- id: zoox-agent-evaluation
+  featured: true
+  legacy_anchor: zoox
+  title: Source-Grounded AI Agent Evaluation
+  organization: Zoox
+  role: Agentic AI Intern
+  dates: May to August 2026
+  tags: [LLM evaluation, Source grounding, Python, Retrieval]
+  contribution: I built an 84-question benchmark to test whether an enterprise knowledge agent answered correctly and cited evidence that supported its response.
+  result:
+    value: "+24%"
+    label: relative gain in LLM answer accuracy
+    scope: "Fully correct, source-grounded answers rose from 50/84 (59.5%) to 62/84 (73.8%) on the same benchmark."
+  detail: I analyzed failures, built Python ingestion and validation for Confluence documentation, and added regression tests. I also compared fine-tuning configurations for answer quality and GPU memory use.
+  measurement: The 24% relative gain reflects failure analysis and iteration across the evaluated workflow. The available benchmark records do not identify the contribution of individual pipeline changes.
 
 - id: data-shapley
   featured: true
@@ -10,8 +25,8 @@
   contribution: I implemented a CUDA estimator that approximates how much individual training examples contribute to tree-model performance.
   result:
     value: "15×"
-    label: GPU speedup
-    scope: Measured against the CPU implementation on more than 10 million observations.
+    label: CUDA speedup over CPU
+    scope: Measured on more than 10 million observations.
   detail: The problem was to estimate training-data value at a scale where exact Data Shapley is costly. I used a tree-based similarity measure to prioritize nearby training examples and optimized the CUDA implementation with batching, contiguous storage, and fewer transfers between the CPU and GPU.
   measurement: The October 2026 CV reports a 50% compute-cost reduction on a 1M+ sample workload. The headline here measures CPU-relative runtime for the estimator on 10M+ observations.
   links:
@@ -24,24 +39,8 @@
   organization: Georgia Tech
   role: Graduate Researcher, D2I Lab
   dates: August 2026 to present
-  tags: [Video retrieval, Multimodal search, Query processing, Temporal reasoning]
+  tags: [Query execution, CLIP embeddings, Temporal predicates, Video retrieval]
   contribution: I work on query processing for finding moments in video that match event sequences, such as a car stopping, starting, and accelerating.
-
-- id: zoox-agent-evaluation
-  featured: true
-  legacy_anchor: zoox
-  title: Source-Grounded AI Agent Evaluation
-  organization: Zoox
-  role: Agentic AI Intern
-  dates: May to August 2026
-  tags: [Agent evaluation, Retrieval, Grounding, Regression testing]
-  contribution: I built an 84-question benchmark to test whether an enterprise knowledge agent answered correctly and cited evidence that supported its response.
-  result:
-    value: "+24%"
-    label: relative gain in agent accuracy
-    scope: "Fully correct, source-grounded answers rose from 50/84 (59.5%) to 62/84 (73.8%) on the same benchmark."
-  detail: I analyzed failures, built Python ingestion and validation for Confluence documentation, and added regression tests. I also compared fine-tuning configurations for answer quality and GPU memory use.
-  measurement: The 24% relative gain reflects failure analysis and iteration across the evaluated workflow. The available benchmark records do not identify the contribution of individual pipeline changes.
 
 - id: business-analyst-agent
   featured: true
@@ -49,11 +48,11 @@
   organization: American Express
   role: Analyst, AI Labs
   dates: June 2023 to July 2025
-  tags: [Retrieval-augmented generation, LLM workflows, Report generation]
+  tags: [Retrieval-augmented generation (RAG), LLM workflows, Report generation]
   contribution: I built a retrieval-augmented assistant that synthesized enterprise data into reports analysts could use for case studies.
   result:
     value: "<20 min"
-    label: case-study turnaround
+    label: case-study turnaround with RAG
     scope: Compared with roughly one week in the documented analyst workflow.
   detail: The assistant used retrieval to gather material relevant to a business question and a sequence of LLM steps to synthesize it into an analyst-ready report. The measured turnaround concerns the case-study workflow.
 

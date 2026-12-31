@@ -8,8 +8,8 @@ redirect_from:
 ---
 
 <div class="cv-download">
-  <a class="btn btn--primary" href="{{ '/files/Subhajit_Bag_Resume_oct26.pdf' | relative_url }}" download>Download the academic CV (PDF)</a>
-  <p>This PDF is the current, printable version of my CV (updated October 2026).</p>
+  <a class="btn btn--primary" href="{{ '/files/Subhajit_Bag_CV.pdf' | relative_url }}" download>Download the academic CV (PDF)</a>
+  <p>This PDF is the current, printable version of my CV (updated December 2026).</p>
 </div>
 
 ## Summary

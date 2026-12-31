@@ -2,68 +2,58 @@
 {% block main %}
 <section class="intro" aria-labelledby="intro-title">
   <div class="intro-copy">
-    <h1 id="intro-title">Hi, I’m Subhajit.</h1>
+    <h1 id="intro-title">Hi, I'm Subhajit.</h1>
     <p class="intro-positioning">I build AI infrastructure and retrieval systems.</p>
-    <p class="intro-degree">MS in Computer Science at Georgia Tech &middot; Graduating in <time datetime="2027-05">May 2027</time></p>
-    {% set zoox = work_by_id['zoox-agent-evaluation'] %}
-    {% set shapley = work_by_id['data-shapley'] %}
-    {% set waypoint = work_by_id['waypoint'] %}
-    <ul class="intro-highlights">
-      <li><strong>Zoox:</strong> Improved an AI agent&rsquo;s source-grounded accuracy <a href="{{ zoox.path }}#result">from 59.5% to 73.8%</a> on an 84-question benchmark.</li>
-      <li><strong>American Express:</strong> Made a Data Shapley estimator <a href="{{ shapley.path }}#result">{{ shapley.result.value }} faster with CUDA</a> than the CPU version on more than 10 million observations.</li>
-      <li><strong>Georgia Tech:</strong> Building <a href="{{ waypoint.path }}">video search for complex event sequences</a> in the Data to Insights Lab.</li>
-    </ul>
-    <ul class="profile-links" aria-label="Profiles and contact">
-      <li>
-        <a class="profile-link profile-link--cv" href="{{ profile.cv }}" download>
-          <span class="profile-link-icon"><img src="/assets/site/profile-icons/cv.svg" alt="" width="18" height="18"></span>
-          <span>CV (PDF)</span>
-        </a>
-      </li>
+    <p class="intro-degree">M.S. in Computer Science at Georgia Tech &middot; Expected <time datetime="2027-05">May 2027</time></p>
+    <p class="intro-summary">I work on video query systems as a graduate researcher in Georgia Tech's <a href="/research/">Data to Insights Lab</a>. I previously worked at Zoox and American Express.</p>
+    <p class="intro-availability">Seeking full-time new-grad roles in software engineering, ML systems, and data infrastructure starting <strong>summer 2027</strong>.</p>
+    <div class="intro-actions">
+      <a class="profile-action profile-action--cv" href="{{ profile.cv }}" download>
+        <img src="/assets/site/profile-icons/cv.svg" alt="" width="18" height="18">
+        <span>Download CV <small>PDF &middot; <time datetime="{{ profile.cv_updated }}">{{ profile.cv_updated.strftime('%b %Y') }}</time></small></span>
+      </a>
+      <a class="profile-action" href="mailto:{{ profile.email }}">
+        <img src="/assets/site/profile-icons/email.svg" alt="" width="18" height="18">
+        <span>Email me</span>
+      </a>
+    </div>
+    <ul class="profile-links" aria-label="Other profiles">
       {% for label, url, icon in profile.links %}
-      <li>
-        <a class="profile-link" href="{{ url }}">
-          <span class="profile-link-icon"><img src="/assets/site/profile-icons/{{ icon }}" alt="" width="18" height="18"></span>
-          <span>{{ label }}</span>
-        </a>
-      </li>
+      <li><a href="{{ url }}"><img src="/assets/site/profile-icons/{{ icon }}" alt="" width="15" height="15">{{ label }}</a></li>
       {% endfor %}
     </ul>
   </div>
   <figure class="portrait"><img src="{{ profile.portrait }}" alt="Subhajit Bag" width="204" height="192" fetchpriority="high"><figcaption>Subhajit Bag</figcaption></figure>
 </section>
-<section class="accomplishments" aria-labelledby="accomplishments-title">
-  <h2 id="accomplishments-title">Selected accomplishments</h2>
-  <ul class="accomplishments-grid">
-    {% for accomplishment in profile.accomplishments %}
+<section class="home-section home-publications" aria-labelledby="papers-title">
+  <div class="section-head"><h2 id="papers-title">First-author publications</h2><a class="text-link" href="/publications/">All publications <span aria-hidden="true">&rarr;</span></a></div>
+  <ul class="publication-grid">
+    {% for paper in publications %}
     <li>
-      {% if accomplishment.project %}
-      {% set project = work_by_id[accomplishment.project] %}
-      <a class="accomplishment-label" href="{{ project.path }}#result">
-        <strong class="accomplishment-value">{{ project.result.value }}</strong>
-        {{ project.result.label }}
-      </a>
-      <p>{{ project.organization }}</p>
-      {% else %}
-      <a class="accomplishment-label" href="{{ accomplishment.url }}">
-        <strong class="accomplishment-value">{{ accomplishment.value }}</strong>
-        {{ accomplishment.label }}
-      </a>
-      <p>{{ accomplishment.attribution }}</p>
-      {% endif %}
+      <p class="publication-venue"><strong>{{ paper.venue }}</strong> <time datetime="{{ paper.date }}">{{ paper.date.year }}</time></p>
+      <h3><a href="{{ paper.path }}">{{ paper.title }}</a></h3>
     </li>
     {% endfor %}
   </ul>
 </section>
 <section class="home-section" aria-labelledby="projects-title">
-  <div class="section-head"><h2 id="projects-title">Featured projects</h2><a class="text-link" href="/engineering/">All engineering work <span aria-hidden="true">↗</span></a></div>
+  <div class="section-head"><h2 id="projects-title">Featured projects</h2><a class="text-link" href="/engineering/">All engineering work <span aria-hidden="true">&rarr;</span></a></div>
   <div class="project-grid">
     {% for project in featured_work %}{% include 'project-card.html' %}{% endfor %}
   </div>
 </section>
-<section class="topics" aria-labelledby="topics-title">
-  <h2 id="topics-title">Explore by topic</h2>
-  <ul>{% for topic in topics %}<li><a href="/topics/#{{ topic.id }}">{{ topic.title }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+<section class="home-section" aria-labelledby="education-title">
+  <div class="section-head"><h2 id="education-title">Academic background</h2></div>
+  <ul class="entries education-list">
+    {% for school in profile.education %}
+    <li>
+      <h3>{{ school.name }}</h3>
+      <p><strong>{{ school.degree }}</strong> &middot; {{ school.dates }}</p>
+      <p>Selected coursework in {{ school.coursework }}.</p>
+      <p>{% if school.advisor %}Advised by {{ school.advisor }}. {% endif %}<a href="{{ school.research_url }}">{{ school.research_label }}</a></p>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 <section class="playground-callout panel" aria-labelledby="playground-title">
   <div class="panel-bar"><span class="square" aria-hidden="true"></span> Interactive playgrounds</div>
@@ -74,18 +64,8 @@
     </div>
   </div>
 </section>
-<div class="home-columns">
-  <section class="home-section" aria-labelledby="papers-title">
-    <div class="section-head"><h2 id="papers-title">Publications</h2><a class="text-link" href="/publications/">All papers <span aria-hidden="true">↗</span></a></div>
-    <ul class="entries">{% for paper in publications %}<li><h3><a href="{{ paper.path }}">{{ paper.title }}</a></h3><p>{{ paper.date.year }} · {{ paper.venue }}</p></li>{% endfor %}</ul>
-  </section>
-  <section class="home-section" aria-labelledby="notebook-title">
-    <div class="section-head"><h2 id="notebook-title">Recent writing</h2><a class="text-link" href="/notebook/">Notebook <span aria-hidden="true">↗</span></a></div>
-    <ul class="entries">{% for post in posts[:3] %}<li><h3><a href="{{ post.path }}">{{ post.title }}</a></h3><p><time datetime="{{ post.date }}">{{ post.date.strftime('%b %d, %Y') }}</time></p></li>{% endfor %}</ul>
-  </section>
-</div>
-<section class="home-section" aria-labelledby="timeline-title">
-  <div class="section-head"><h2 id="timeline-title">Where I’ve worked and studied</h2><a class="text-link" href="/about/">More about me <span aria-hidden="true">↗</span></a></div>
-  <ol class="timeline">{% for dates, place, role in profile.timeline %}<li><span class="metadata">{{ dates }}</span><strong>{{ place }}</strong><span>{{ role }}</span></li>{% endfor %}</ol>
+<section class="home-section" aria-labelledby="notebook-title">
+  <div class="section-head"><h2 id="notebook-title">Recent writing</h2><a class="text-link" href="/notebook/">Notebook <span aria-hidden="true">&rarr;</span></a></div>
+  <ul class="entries">{% for post in posts[:3] %}<li><h3><a href="{{ post.path }}">{{ post.title }}</a></h3><p><time datetime="{{ post.date }}">{{ post.date.strftime('%b %d, %Y') }}</time></p></li>{% endfor %}</ul>
 </section>
 {% endblock %}

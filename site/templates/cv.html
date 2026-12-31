@@ -5,7 +5,7 @@
   <p class="metadata">Curriculum vitae</p>
   <h1>{{ profile.name }}</h1>
   <p class="cv-contact"><a href="mailto:{{ profile.email }}">{{ profile.email }}</a> · <a href="{{ profile.url }}">Portfolio</a></p>
-  <p class="cv-actions"><a class="button" href="{{ profile.cv }}" download>Download current CV (PDF)</a></p>
+  <p class="cv-actions"><a class="button" href="{{ profile.cv }}" download>Download CV (PDF)</a> <span class="metadata">Updated <time datetime="{{ profile.cv_updated }}">{{ profile.cv_updated.strftime('%B %Y') }}</time></span></p>
   {{ page.body | safe }}
   <section aria-labelledby="cv-projects">
     <h2 id="cv-projects">Selected projects</h2>
@@ -27,7 +27,7 @@
     </ul>
   </section>
   <aside class="cv-archive">
-    <p>The October 2026 CV reports a 50% compute-cost reduction on more than one million Data Shapley samples. The current CV reports the estimator’s 15× runtime speedup relative to CPU on more than 10 million observations. <a href="/files/Subhajit_Bag_Resume_oct26.pdf">October 2026 CV (archived PDF)</a></p>
+    <p>The October 2026 CV reports a 50% compute-cost reduction on more than one million Data Shapley samples. The current CV reports the estimator’s 15× runtime speedup relative to CPU on more than 10 million observations.</p>
   </aside>
 </article>
 {% endblock %}

@@ -20,7 +20,7 @@ OUTPUT = ROOT / "_site"
 NAVIGATION = [
     ("Home", "/"), ("Research", "/research/"), ("Engineering", "/engineering/"),
     ("Publications", "/publications/"), ("Playground", "/playground/"),
-    ("Notebook", "/notebook/"), ("Teaching", "/teaching/"), ("About", "/about/"),
+    ("Notebook", "/notebook/"), ("Topics", "/topics/"), ("Teaching", "/teaching/"), ("About", "/about/"),
 ]
 
 markdown = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
@@ -174,7 +174,6 @@ def build():
     work = yaml.safe_load((SITE / "content/work.yml").read_text(encoding="utf-8"))
     for project in work:
         project.setdefault("path", f"/engineering/{project['id']}/")
-    work_by_id = {project["id"]: project for project in work}
     featured_work = [project for project in work if project.get("featured")]
     additional_work = [project for project in work if not project.get("featured")]
     topics = yaml.safe_load((SITE / "content/topics.yml").read_text(encoding="utf-8"))
@@ -185,7 +184,7 @@ def build():
     for paper in publications:
         paper.update(profile["publications"][paper["key"]])
 
-    context = dict(profile=profile, work_by_id=work_by_id, featured_work=featured_work,
+    context = dict(profile=profile, featured_work=featured_work,
                    additional_work=additional_work, topics=topics, posts=posts,
                    publications=publications, navigation=NAVIGATION)
     routes = {}
@@ -215,7 +214,7 @@ def build():
     def listing(path, title, section, **options):
         render(dict(path=path, title=title, section=section, **options), "list.html")
 
-    render(dict(path="/", title="Subhajit Bag", section="Home"), "home.html")
+    render(dict(path="/", title=f"{profile['name']} | Georgia Tech | AI Infrastructure", section="Home"), "home.html")
     for name in ("research", "about", "teaching"):
         page = read_markdown(SITE / f"content/{name}.md")
         page.update(path=f"/{name}/", section=page["title"], embedded_title=True)

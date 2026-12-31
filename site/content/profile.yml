@@ -3,26 +3,27 @@ url: https://shuvo-iitkgp.github.io
 email: sbag6@gatech.edu
 portrait: /images/profile.webp
 cv: /files/Subhajit_Bag_CV.pdf
-description: Georgia Tech computer science master’s student working on AI infrastructure, search and retrieval, and applied AI.
-accomplishments:
-  - project: data-shapley
-  - project: zoox-agent-evaluation
-  - project: business-analyst-agent
-  - value: "2"
-    label: First-author journal papers
-    attribution: Decision Support Systems and Engineering Applications of Artificial Intelligence
-    url: /publications/
+cv_updated: 2026-12-28
+description: Georgia Tech CS master's student building AI infrastructure and retrieval systems. Previously at Zoox and American Express. Available summer 2027.
 links:
+  - [LinkedIn, 'https://www.linkedin.com/in/subhajit-bag/', linkedin.svg]
   - [GitHub, 'https://github.com/shuvo-iitkgp', github.svg]
   - [Google Scholar, 'https://scholar.google.com/citations?user=KSkm29gAAAAJ', scholar.svg]
-  - [LinkedIn, 'https://www.linkedin.com/in/subhajit-bag/', linkedin.svg]
   - [AtCoder, 'https://atcoder.jp/users/subii', atcoder.png]
-  - [Email, 'mailto:sbag6@gatech.edu', email.svg]
-timeline:
-  - [2026–present, Georgia Tech, "Master’s research in the D2I Lab"]
-  - [2026, Zoox, AI intern]
-  - [2023–2025, American Express, AI research and engineering]
-  - [2019–2023, IIT Kharagpur, 'Undergraduate studies and research in manifold learning, knowledge graphs, graph databases, and adaptive attention mechanisms']
+education:
+  - name: Georgia Tech
+    degree: M.S. in Computer Science
+    dates: Expected May 2027, GPA 4.0/4.0
+    coursework: Graduate Algorithms, Computer Vision, and Knowledge-Based AI
+    advisor: Professor Kexin Rong
+    research_url: /research/
+    research_label: Research in the Data to Insights Lab
+  - name: IIT Kharagpur
+    degree: Undergraduate studies
+    dates: 2019 to 2023
+    coursework: algorithms, databases, operating systems, and statistics
+    research_url: /publications/
+    research_label: Published research in manifold learning and knowledge graphs
 publications:
   2025-cybersecurity-dss:
     doi: 10.1016/j.dss.2025.114526
