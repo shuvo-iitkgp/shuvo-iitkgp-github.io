@@ -15,7 +15,8 @@
   <meta property="og:image" content="{{ profile.url }}{{ profile.portrait }}">
   <meta property="og:image:alt" content="Portrait of {{ profile.name }}">
   {% if page.path == "/" %}<meta name="twitter:card" content="summary">{% endif %}
-  <meta name="theme-color" content="#14352e">
+  <meta name="theme-color" content="#16352e">
+  <script src="/assets/site/theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="/assets/site/mark.svg">
   <link rel="stylesheet" href="/assets/site/site.css">
   {% if page.path == "/playground/" %}<link rel="stylesheet" href="/assets/site/playground.css">{% endif %}
@@ -27,7 +28,12 @@
   <header class="masthead">
     <div class="masthead-inner">
       <a class="brand" href="/"><img src="/assets/site/mark.svg" width="34" height="34" alt=""> <span>{{ profile.name }}</span></a>
-      {% if page.path not in ('/', '/cv/') %}<a class="utility" href="/cv/">CV</a>{% endif %}
+      <div class="masthead-tools">
+        <button id="theme-toggle" class="utility theme-toggle" type="button" aria-pressed="false" hidden>
+          <span class="theme-moon" aria-hidden="true"></span>Night mode
+        </button>
+        {% if page.path not in ('/', '/cv/') %}<a class="utility" href="/cv/">CV</a>{% endif %}
+      </div>
     </div>
   </header>
   <div class="workspace">
