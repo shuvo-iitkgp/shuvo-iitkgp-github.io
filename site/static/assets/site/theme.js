@@ -13,7 +13,7 @@
   function apply() {
     const mode = preference ?? (system.matches ? "dark" : "light");
     root.dataset.theme = mode;
-    meta.content = mode === "dark" ? "#14241e" : "#16352e";
+    meta.content = mode === "dark" ? "#152321" : "#16352e";
     if (button) button.setAttribute("aria-pressed", String(mode === "dark"));
   }
 

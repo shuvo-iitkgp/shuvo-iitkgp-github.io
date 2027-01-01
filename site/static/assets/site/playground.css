@@ -10,7 +10,7 @@
 .agent-hero h1 span { color: var(--link); }
 .agent-hero p:last-child { margin-bottom: 0; max-width: 53ch; }
 .agent-tagline { margin-bottom: .45rem; font: 500 clamp(1.35rem, 2.45vw, 2.1rem)/1.14 var(--serif); letter-spacing: -.025em; }
-.query-card { background: var(--inverse-bg); color: #eaf1df; padding: 1.05rem; box-shadow: 5px 5px 0 var(--accent); border-radius: 7px; }
+.query-card { background: var(--inverse-bg); color: #eaf1df; padding: 1.05rem; box-shadow: 5px 5px 0 var(--trim); border-radius: 7px; }
 .query-card > div { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: #b7cda8; font: 600 .66rem/1.4 var(--mono); }
 .query-card > div strong { color: #f8f8ee; }
 .query-card pre { margin: .8rem 0; padding: .9rem .75rem; border-block: 1px solid #466357; overflow: auto; font: 500 clamp(.64rem, 1.02vw, .82rem)/1.75 var(--mono); }
