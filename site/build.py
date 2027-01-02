@@ -18,9 +18,12 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 OUTPUT = ROOT / "_site"
 NAVIGATION = [
-    ("Home", "/"), ("Research", "/research/"), ("Engineering", "/engineering/"),
-    ("Publications", "/publications/"), ("Playground", "/playground/"),
-    ("Notebook", "/notebook/"), ("Topics", "/topics/"), ("Teaching", "/teaching/"), ("About", "/about/"),
+    ("Home", "/"), ("Engineering", "/engineering/"), ("Research", "/research/"),
+    ("Publications", "/publications/"),
+]
+MORE_NAVIGATION = [
+    ("Playground", "/playground/"), ("Notebook", "/notebook/"), ("Topics", "/topics/"),
+    ("Teaching", "/teaching/"), ("About me", "/about/"),
 ]
 
 markdown = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
@@ -186,7 +189,7 @@ def build():
 
     context = dict(profile=profile, featured_work=featured_work,
                    additional_work=additional_work, topics=topics, posts=posts,
-                   publications=publications, navigation=NAVIGATION)
+                   publications=publications, navigation=NAVIGATION, more_navigation=MORE_NAVIGATION)
     routes = {}
     aliases = {
         "/about.html": "/about/", "/resume": "/cv/", "/resume-json": "/cv/",

@@ -41,6 +41,14 @@
       {% for name, href in navigation %}
       <a href="{{ href }}"{% if page.path == href %} aria-current="page"{% elif page.section == name %} aria-current="location"{% endif %}><span class="nav-glyph" aria-hidden="true"></span>{{ name }}</a>
       {% endfor %}
+      <details class="rail-more">
+        <summary>More <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <ul class="rail-dropdown">
+          {% for name, href in more_navigation %}
+          <li><a href="{{ href }}"{% if page.path == href %} aria-current="page"{% elif page.section == name %} aria-current="location"{% endif %}>{{ name }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
     </nav>
     <main id="main" tabindex="-1" class="{{ 'home' if page.path == '/' else 'page' }}">
       {% block main %}{% endblock %}
@@ -49,6 +57,7 @@
   <footer class="site-footer">
     <div><span>{{ profile.name }} · Atlanta, GA</span><a href="mailto:{{ profile.email }}">Email</a><a href="/sitemap/">Sitemap</a><a href="https://github.com/shuvo-iitkgp/shuvo-iitkgp.github.io">Site source</a></div>
   </footer>
+  <script src="/assets/site/navigation.js" defer></script>
   {% if page.path == '/playground/' %}<script type="module" src="/assets/site/playground-ui.js"></script>{% endif %}
   {% if page.path == '/playground/geofusion/' %}<script type="module" src="/assets/site/geofusion/ui.js"></script>{% endif %}
 </body>

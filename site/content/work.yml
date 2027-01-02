@@ -8,11 +8,11 @@
   tags: [LLM evaluation, Source grounding, Python, Retrieval]
   contribution: I built an 84-question benchmark to test whether an enterprise knowledge agent answered correctly and cited evidence that supported its response.
   result:
-    value: "+24%"
-    label: relative gain in LLM answer accuracy
-    scope: "Fully correct, source-grounded answers rose from 50/84 (59.5%) to 62/84 (73.8%) on the same benchmark."
+    value: "50/84 → 62/84"
+    label: fully correct, source-grounded answers
+    scope: "59.5% to 73.8% (+14.3 percentage points). Use of these questions for tuning is undocumented."
   detail: I analyzed failures, built Python ingestion and validation for Confluence documentation, and added regression tests. I also compared fine-tuning configurations for answer quality and GPU memory use.
-  measurement: The 24% relative gain reflects failure analysis and iteration across the evaluated workflow. The available benchmark records do not identify the contribution of individual pipeline changes.
+  measurement: Both runs used the same 84-question benchmark. The available records do not isolate the effect of individual pipeline changes.
 
 - id: data-shapley
   featured: true
@@ -26,7 +26,7 @@
   result:
     value: "15×"
     label: CUDA speedup over CPU
-    scope: Measured on more than 10 million observations.
+    scope: "Measured on more than 10 million observations. The CPU hardware and thread count are undocumented."
   detail: The problem was to estimate training-data value at a scale where exact Data Shapley is costly. I used a tree-based similarity measure to prioritize nearby training examples and optimized the CUDA implementation with batching, contiguous storage, and fewer transfers between the CPU and GPU.
   measurement: The October 2026 CV reports a 50% compute-cost reduction on a 1M+ sample workload. The headline here measures CPU-relative runtime for the estimator on 10M+ observations.
   links:
@@ -52,9 +52,10 @@
   contribution: I built a retrieval-augmented assistant that synthesized enterprise data into reports analysts could use for case studies.
   result:
     value: "<20 min"
-    label: case-study turnaround with RAG
-    scope: Compared with roughly one week in the documented analyst workflow.
-  detail: The assistant used retrieval to gather material relevant to a business question and a sequence of LLM steps to synthesize it into an analyst-ready report. The measured turnaround concerns the case-study workflow.
+    label: reported time for an AI-assisted case study
+    scope: "The previous analyst workflow was reported at roughly one week. Which steps each timing covered is undocumented."
+  detail: The assistant used retrieval to gather material relevant to a business question and a sequence of LLM steps to synthesize it into an analyst-ready report.
+  measurement: The records do not establish whether the AI-assisted timing included analyst review or whether both timings covered the same steps.
 
 - id: truminds-network-diagnosis
   featured: true
@@ -64,12 +65,12 @@
   role: Software Engineering Intern
   dates: May to July 2022
   tags: [Telemetry pipelines, Network diagnostics, ML inference, Kubernetes]
-  contribution: I built telemetry processing and containerized ML inference services that helped investigate network tunnel-down events.
+  contribution: I built components to process network logs and containerized the ML inference services used to investigate tunnel-down events.
   result:
     value: "<2 s"
-    label: reported diagnosis time
-    scope: Diagnosis previously took minutes. The team’s telemetry pipeline processed more than 1 TB per day.
-  detail: My work covered processing network logs and serving low-latency inference for diagnosis. The daily volume describes the telemetry pipeline's workload.
+    label: reported diagnosis time for the team's system
+    scope: "The team's telemetry pipeline processed more than 1 TB per day. The diagnosis timing boundary is undocumented."
+  detail: I worked on the log-processing and inference-serving components of the diagnosis system.
   measurement: The available project records describe a diagnosis time. They do not specify the timing boundaries needed to classify it as end-to-end latency or inference-stage latency.
 
 - id: amex-model-excellence
