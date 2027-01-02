@@ -10,9 +10,9 @@
   result:
     value: "50/84 → 62/84"
     label: fully correct, source-grounded answers
-    scope: "59.5% to 73.8% (+14.3 percentage points). Use of these questions for tuning is undocumented."
+    scope: "59.5% to 73.8% (+14.3 percentage points)."
   detail: I analyzed failures, built Python ingestion and validation for Confluence documentation, and added regression tests. I also compared fine-tuning configurations for answer quality and GPU memory use.
-  measurement: Both runs used the same 84-question benchmark. The available records do not isolate the effect of individual pipeline changes.
+  measurement: Both runs used the same 84-question benchmark. The available records do not establish whether those questions were used for tuning or isolate the effect of individual pipeline changes.
 
 - id: data-shapley
   featured: true

@@ -12,7 +12,7 @@ Our paper in *Engineering Applications of Artificial Intelligence* introduces **
 
 ### Method
 
-SENE first maps the input data with a **siamese autoencoder**, then applies **K-means** in the learned representation space. We evaluated the approach on a Nevada Department of Transportation case study and four UCI benchmark datasets. The evaluation combines standard clustering measures—Davies–Bouldin Index (DBI) and Silhouette Index (SI)—with RPI, NPI, and 16 crisp Traffic Safety Risk Assessment (TRSA) rules.
+SENE maps the input data into a low-dimensional space and clusters it with **K-means**. We evaluated the approach on a Nevada Department of Transportation case study and four UCI benchmark datasets. The evaluation combines standard clustering measures (Davies-Bouldin Index and Silhouette Index) with RPI, NPI, and 16 crisp Traffic Safety Risk Assessment (TRSA) rules.
 
 ### What the results support
 

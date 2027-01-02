@@ -16,7 +16,7 @@ Distracted-driving data can be high-dimensional, heterogeneous, and weakly label
 
 ## Method
 
-The proposed workflow learns a SENE representation with a siamese autoencoder and applies K-means in the learned space. The analysis combines:
+SENE learns a low-dimensional representation and applies K-means in that space. The analysis combines:
 
 1. a Nevada Department of Transportation case study and four UCI benchmark datasets;
 2. clustering-quality measures including Davies–Bouldin Index (DBI) and Silhouette Index (SI);
